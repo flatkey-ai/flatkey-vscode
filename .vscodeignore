@@ -1,0 +1,9 @@
+.github/**
+.gitignore
+CONTRIBUTING.md
+jsconfig.json
+media/store/**
+node_modules/**
+package-lock.json
+test/**
+*.vsix

@@ -1,0 +1,190 @@
+{
+  "name": "flatkey",
+  "displayName": "Flatkey: DeepSeek, Kimi, GLM and Qwen for Chat",
+  "description": "%extension.description%",
+  "version": "0.1.0",
+  "publisher": "flatkey-ai",
+  "license": "MIT",
+  "homepage": "https://flatkey.ai",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/flatkey-ai/flatkey-vscode.git"
+  },
+  "bugs": {
+    "url": "https://github.com/flatkey-ai/flatkey-vscode/issues",
+    "email": "support@flatkey.ai"
+  },
+  "qna": "https://github.com/flatkey-ai/flatkey-vscode/issues",
+  "icon": "media/icon.png",
+  "galleryBanner": {
+    "color": "#F5F3FF",
+    "theme": "light"
+  },
+  "engines": {
+    "vscode": "^1.121.0"
+  },
+  "categories": [
+    "AI",
+    "Chat"
+  ],
+  "keywords": [
+    "language-models",
+    "deepseek",
+    "deepseek v4",
+    "kimi",
+    "glm",
+    "qwen",
+    "minimax",
+    "gemini",
+    "grok",
+    "copilot",
+    "copilot chat",
+    "byok",
+    "custom model",
+    "coding agent",
+    "ai",
+    "llm",
+    "flatkey"
+  ],
+  "extensionKind": [
+    "ui",
+    "workspace"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    },
+    "virtualWorkspaces": true,
+    "agentsWindow": {
+      "supported": true
+    }
+  },
+  "main": "./src/extension.js",
+  "l10n": "./l10n",
+  "activationEvents": [],
+  "contributes": {
+    "languageModelChatProviders": [
+      {
+        "vendor": "flatkey",
+        "displayName": "Flatkey",
+        "configuration": {
+          "type": "object",
+          "properties": {
+            "apiKey": {
+              "type": "string",
+              "secret": true,
+              "title": "%provider.apiKey.title%",
+              "description": "%provider.apiKey.description%"
+            }
+          },
+          "required": [
+            "apiKey"
+          ]
+        }
+      }
+    ],
+    "commands": [
+      {
+        "command": "flatkey.pasteKey",
+        "title": "%command.pasteKey%",
+        "category": "Flatkey"
+      },
+      {
+        "command": "flatkey.createKey",
+        "title": "%command.createKey%",
+        "category": "Flatkey"
+      },
+      {
+        "command": "flatkey.openChat",
+        "title": "%command.openChat%",
+        "category": "Flatkey"
+      },
+      {
+        "command": "flatkey.addCredit",
+        "title": "%command.addCredit%",
+        "category": "Flatkey"
+      },
+      {
+        "command": "flatkey.showUsage",
+        "title": "%command.showUsage%",
+        "category": "Flatkey"
+      },
+      {
+        "command": "flatkey.refreshModels",
+        "title": "%command.refreshModels%",
+        "category": "Flatkey"
+      }
+    ],
+    "configuration": {
+      "title": "Flatkey",
+      "properties": {
+        "flatkey.contextLimit": {
+          "type": "number",
+          "default": 200000,
+          "minimum": 32000,
+          "maximum": 2000000,
+          "markdownDescription": "%setting.contextLimit%"
+        },
+        "flatkey.showAllModels": {
+          "type": "boolean",
+          "default": false,
+          "markdownDescription": "%setting.showAllModels%"
+        }
+      }
+    },
+    "walkthroughs": [
+      {
+        "id": "start",
+        "title": "%walkthrough.title%",
+        "description": "%walkthrough.description%",
+        "steps": [
+          {
+            "id": "createKey",
+            "title": "%walkthrough.createKey.title%",
+            "description": "%walkthrough.createKey.description%",
+            "media": {
+              "markdown": "media/walkthrough/create-key.md"
+            },
+            "completionEvents": [
+              "onCommand:flatkey.createKey",
+              "onContext:flatkey.hasKey"
+            ]
+          },
+          {
+            "id": "pasteKey",
+            "title": "%walkthrough.pasteKey.title%",
+            "description": "%walkthrough.pasteKey.description%",
+            "media": {
+              "markdown": "media/walkthrough/paste-key.md"
+            },
+            "completionEvents": [
+              "onContext:flatkey.hasKey"
+            ]
+          },
+          {
+            "id": "openChat",
+            "title": "%walkthrough.openChat.title%",
+            "description": "%walkthrough.openChat.description%",
+            "media": {
+              "markdown": "media/walkthrough/open-chat.md"
+            },
+            "completionEvents": [
+              "onCommand:flatkey.openChat"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "scripts": {
+    "check": "tsc -p jsconfig.json",
+    "test": "node --test \"test/*.test.js\"",
+    "package": "vsce package --no-dependencies"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/vscode": "~1.120.0",
+    "@vscode/vsce": "^4.1.1",
+    "typescript": "^7.1.2"
+  }
+}

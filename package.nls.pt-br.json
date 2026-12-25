@@ -1,0 +1,21 @@
+{
+  "extension.description": "Use modelos DeepSeek, Kimi, GLM, Qwen e MiniMax no chat e no modo agente do VS Code com uma única chave de API da Flatkey. Não precisa de plano do Copilot.",
+  "provider.apiKey.title": "Chave de API",
+  "provider.apiKey.description": "Sua chave de API da Flatkey. Ela começa com sk-. Você pode criar uma em flatkey.ai.",
+  "command.pasteKey": "Colar chave de API",
+  "command.createKey": "Criar uma chave de API",
+  "command.openChat": "Abrir chat",
+  "command.addCredit": "Adicionar créditos",
+  "command.showUsage": "Ver uso e custo",
+  "command.refreshModels": "Atualizar modelos e preços",
+  "setting.contextLimit": "O maior número de tokens que uma requisição pode usar, incluindo a resposta. Com mais tokens, o agente vê mais do seu código e cada passo custa mais. Um modelo que lê menos mantém o próprio limite.",
+  "setting.showAllModels": "Mostra todos os modelos de chat que sua chave de API pode chamar, não só os modelos da [lista pública de preços da Flatkey](https://flatkey.ai/pt/models).",
+  "walkthrough.title": "Converse com DeepSeek, Kimi, GLM e Qwen",
+  "walkthrough.description": "Três passos, da chave de API à primeira resposta.",
+  "walkthrough.createKey.title": "Crie uma chave de API",
+  "walkthrough.createKey.description": "Cadastre-se na Flatkey, adicione créditos e crie uma chave. Uma chave funciona com todos os modelos.\n[Criar uma chave de API](command:flatkey.createKey)",
+  "walkthrough.pasteKey.title": "Cole a chave",
+  "walkthrough.pasteKey.description": "O VS Code guarda a chave no armazenamento de segredos dele.\n[Colar chave de API](command:flatkey.pasteKey)",
+  "walkthrough.openChat.title": "Envie a primeira mensagem",
+  "walkthrough.openChat.description": "Escolha um modelo abaixo da caixa de mensagem. Os detalhes dele mostram o preço.\n[Abrir chat](command:flatkey.openChat)"
+}

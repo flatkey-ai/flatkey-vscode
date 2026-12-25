@@ -1,0 +1,21 @@
+{
+  "extension.description": "Use DeepSeek, Kimi, GLM, Qwen and MiniMax models in VS Code's chat and agent mode with one Flatkey API key. No Copilot plan needed.",
+  "provider.apiKey.title": "API Key",
+  "provider.apiKey.description": "Your Flatkey API key. It starts with sk-. You can create one at flatkey.ai.",
+  "command.pasteKey": "Paste API Key",
+  "command.createKey": "Create an API Key",
+  "command.openChat": "Open Chat",
+  "command.addCredit": "Add Credit",
+  "command.showUsage": "Show Usage and Cost",
+  "command.refreshModels": "Refresh Models and Prices",
+  "setting.contextLimit": "The largest number of tokens one request may use, the answer included. With more tokens an agent sees more of your code, and each step costs more. A model that reads less keeps its own limit.",
+  "setting.showAllModels": "Show every chat model your API key can call, not only the models in [Flatkey's public price list](https://flatkey.ai/models).",
+  "walkthrough.title": "Chat with DeepSeek, Kimi, GLM and Qwen",
+  "walkthrough.description": "Three steps from an API key to the first answer.",
+  "walkthrough.createKey.title": "Create an API key",
+  "walkthrough.createKey.description": "Sign up at Flatkey, add credit and create a key. One key works for every model.\n[Create an API Key](command:flatkey.createKey)",
+  "walkthrough.pasteKey.title": "Paste the key",
+  "walkthrough.pasteKey.description": "VS Code keeps the key in its secret storage.\n[Paste API Key](command:flatkey.pasteKey)",
+  "walkthrough.openChat.title": "Send your first message",
+  "walkthrough.openChat.description": "Choose a model below the message box. Its details show the price.\n[Open Chat](command:flatkey.openChat)"
+}

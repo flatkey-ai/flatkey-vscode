@@ -18,6 +18,7 @@ You need VS Code 1.121 or newer.
 
 - **All chat models of your key in one list.** Each model shows what it costs per million tokens.
 - **Agent mode.** The model reads your files, edits them and runs commands with VS Code's own tools, and VS Code asks for your permission as usual.
+- **Screenshots.** Paste or attach a PNG, JPEG, WebP or GIF picture and ask about it. DeepSeek V4.1 Flash, GLM 5.4, Kimi K3.1 Pro, Qwen4 Max, MiniMax M4 and Gemini 4 read pictures, among others. DeepSeek V4 Pro and V4 Flash read text only.
 - **A choice of how long the model thinks.** For the DeepSeek V4 models you choose **Off**, **Low**, **High** or **Max**. GLM 5.4 always thinks, so there you choose **Low**, **High** or **Max**.
 - **Long conversations.** A request can hold 200,000 tokens. You can raise the limit for models that read more.
 - **Errors that say what to do.** You see at once if the key is wrong, the balance is empty or a model is busy.
@@ -47,7 +48,7 @@ The add-on shows the current prices. You also find them on [flatkey.ai/models](h
 - **Titles and commit messages:** VS Code may offer to "Set BYOK utility models". To let your Flatkey model write them, set `chat.byokUtilityModelDefault` to **Main Agent Model**.
 - **Remote windows:** over SSH, in WSL, in a container or in a codespace, models with your own key work only in a chat of the type **Local** (you see the type below the message box). **Flatkey: Open Chat** starts one.
 - **Copilot Business and Enterprise:** your organization can switch off models with your own key.
-- **Not included:** suggestions while you type, and pictures in a message. The model gets a note in place of a picture.
+- **Not included:** suggestions while you type.
 
 ## Settings
 
@@ -62,7 +63,7 @@ The add-on sends your messages, the files and tool results that belong to them, 
 
 ## Em português
 
-Use modelos DeepSeek, Kimi, GLM, Qwen, MiniMax, Gemini e Grok no chat e no modo agente do VS Code com uma única chave de API, sem plano do Copilot e sem login no GitHub. Você paga pelos tokens que usa, com Pix ou cartão. Os comandos e as mensagens da extensão aparecem em português quando o VS Code está em português.
+Use modelos DeepSeek, Kimi, GLM, Qwen, MiniMax, Gemini e Grok no chat e no modo agente do VS Code com uma única chave de API, sem plano do Copilot e sem login no GitHub. Você paga pelos tokens que usa, com Pix ou cartão. Modelos como o DeepSeek V4.1 Flash também leem suas capturas de tela. Os comandos e as mensagens da extensão aparecem em português quando o VS Code está em português.
 
 1. **Flatkey: Criar uma chave de API** abre o console da Flatkey no navegador.
 2. **Flatkey: Colar chave de API** verifica e guarda a chave.

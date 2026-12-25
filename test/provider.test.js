@@ -4,6 +4,7 @@ const { cancellation, delta, json, startFlatkey, storage, stream } = require('./
 const assert = require('node:assert/strict');
 const { test } = require('node:test');
 const vscode = require('vscode');
+const { NO_PICTURE } = require('../src/messages');
 const { FlatkeyProvider } = require('../src/provider');
 const { createRouter } = require('../src/router');
 
@@ -215,5 +216,34 @@ test('counts more tokens for scripts that need more', async t => {
 	const { provider } = await connect(t);
 	assert.equal(await provider.provideTokenCount({}, 'abcdefgh'), 2);
 	assert.equal(await provider.provideTokenCount({}, '日本語'), 3);
-	assert.ok(await provider.provideTokenCount({}, question[0]) > 0);
+	assert.ok(await provider.provideTokenCount({ capabilities: {} }, question[0]) > 0);
+});
+
+test('counts a picture by what it costs and not by the length of its data', async t => {
+	const { provider } = await connect(t);
+	const picture = new vscode.LanguageModelDataPart(new Uint8Array(300_000), 'image/png');
+	const message = { role: vscode.LanguageModelChatMessageRole.User, content: [picture, picture] };
+	const viewer = await provider.provideTokenCount({ capabilities: { imageInput: true } }, message);
+	const reader = await provider.provideTokenCount({ capabilities: { imageInput: false } }, message);
+	assert.ok(viewer > 4_000 && viewer < 5_000, String(viewer));
+	assert.ok(reader < 100, String(reader));
+});
+
+test('sends a picture to a model that reads it and a note to one that does not', async t => {
+	const { bodies, list, provider } = await connect(t, {
+		[MODELS]: json({ data: ['deepseek-v4-1-flash-1214', 'deepseek-v4-pro'].map(id => ({ id, type: 'text' })) }),
+		[PRICES]: json({ data: { items: [] } }),
+		[CHAT]: hello,
+	});
+	const models = await list();
+	assert.deepEqual(models.map(({ id, capabilities }) => [id, capabilities.imageInput]), [['deepseek-v4-1-flash-1214', true], ['deepseek-v4-pro', false]]);
+	const picture = new vscode.LanguageModelDataPart(new Uint8Array([1, 2, 3]), 'image/png');
+	const message = { role: vscode.LanguageModelChatMessageRole.User, content: [picture] };
+	for (const model of models) {
+		await provider.provideLanguageModelChatResponse(model, [message], {}, { report() {} }, cancellation());
+	}
+	assert.deepEqual(bodies().map(({ messages }) => messages), [
+		[{ role: 'user', content: [{ type: 'image_url', image_url: { url: 'data:image/png;base64,AQID' } }] }],
+		[{ role: 'user', content: NO_PICTURE }],
+	]);
 });

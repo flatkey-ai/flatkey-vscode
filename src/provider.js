@@ -4,7 +4,7 @@
 const vscode = require('vscode');
 const { explain } = require('./explain');
 const { Keys } = require('./keys');
-const { toApiMessages } = require('./messages');
+const { countPictures, toApiMessages } = require('./messages');
 const { toChatModels } = require('./models');
 const { RouterError } = require('./router');
 
@@ -19,6 +19,9 @@ const { RouterError } = require('./router');
 const FRESH_MS = 30 * 60 * 1000;
 const MODELS_KEY = 'flatkey.models';
 const PRICES_KEY = 'flatkey.prices';
+
+/** An estimate. The makers of the models count pictures differently. */
+const PICTURE_TOKENS = 2_000;
 
 /** The chat reads token counts from a data part of this type. */
 const USAGE_TYPE = 'usage';
@@ -157,13 +160,15 @@ class FlatkeyProvider {
 	/**
 	 * An estimate: four letters of English or code make a token, other scripts need more.
 	 *
-	 * @param {vscode.LanguageModelChatInformation} _information
+	 * @param {vscode.LanguageModelChatInformation} information
 	 * @param {string | vscode.LanguageModelChatRequestMessage} content
 	 */
-	async provideTokenCount(_information, content) {
-		const text = typeof content === 'string' ? content : JSON.stringify(toApiMessages([content]));
-		const plain = text.replace(/[^\x00-\x7f]/g, '').length;
-		return Math.ceil(plain / 4 + (text.length - plain) * 0.7);
+	async provideTokenCount({ capabilities }, content) {
+		if (typeof content === 'string') {
+			return textTokens(content);
+		}
+		const pictures = capabilities.imageInput ? countPictures(content) : 0;
+		return textTokens(JSON.stringify(toApiMessages([content], { pictures: false }))) + pictures * PICTURE_TOKENS;
 	}
 
 	/**
@@ -229,6 +234,12 @@ class FlatkeyProvider {
 	}
 }
 
+/** @param {string} text */
+function textTokens(text) {
+	const plain = text.replace(/[^\x00-\x7f]/g, '').length;
+	return Math.ceil(plain / 4 + (text.length - plain) * 0.7);
+}
+
 /**
  * How a model looks in the chat's model list. Some fields are not in the stable API yet. VS Code
  * takes them from every add-on, and one that does not know a field ignores it.
@@ -248,7 +259,7 @@ function describe(model) {
 		tooltip: fullPrice(model),
 		maxInputTokens: model.maxInputTokens,
 		maxOutputTokens: model.maxOutputTokens,
-		capabilities: { toolCalling: true, imageInput: false },
+		capabilities: { toolCalling: true, imageInput: model.pictures },
 		isBYOK: true,
 		isUserSelectable: true,
 		...(model.efforts.length && { configurationSchema: effortSchema(model.efforts) }),
@@ -327,7 +338,7 @@ function toRequest(model, messages, options) {
 	const effort = model.efforts.find(known => known === options.modelConfiguration?.reasoningEffort) ?? 'high';
 	return {
 		model: model.id,
-		messages: toApiMessages(messages),
+		messages: toApiMessages(messages, model),
 		stream: true,
 		stream_options: { include_usage: true },
 		// Thinking counts as output, so the longest thinking needs more room.

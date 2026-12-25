@@ -2,7 +2,7 @@
   "name": "flatkey",
   "displayName": "Flatkey: DeepSeek, Kimi, GLM and Qwen for Chat",
   "description": "%extension.description%",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "publisher": "flatkey-ai",
   "license": "MIT",
   "homepage": "https://flatkey.ai",

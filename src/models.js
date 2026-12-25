@@ -13,6 +13,7 @@
  * @property {number} maxInputTokens
  * @property {number} maxOutputTokens
  * @property {readonly Effort[]} efforts How long the model may think, empty when nobody can choose.
+ * @property {boolean} pictures Whether the model reads pictures.
  * @property {PriceRow} [price]
  */
 
@@ -31,6 +32,29 @@ const RECOMMENDED = new Map([
 	['qwen3.8-flash', 991_808],
 	['MiniMax-M4', 1_000_000],
 	['glm-5.3-flashx', 1_000_000],
+]);
+
+/**
+ * Models that read a number off a picture and then went on with a tool, tried on December 25, 2026.
+ * Others may answer as if they had seen the picture, so a model stands here only after such a try.
+ */
+const READS_PICTURES = new Set([
+	'deepseek-v4-1-flash',
+	'deepseek-v4-1-flash-1017',
+	'deepseek-v4-1-flash-1214',
+	'gemini-4-hydrogen',
+	'gemini-4-neon',
+	'glm-5.3-flashx',
+	'glm-5.4',
+	'kimi-k2.6',
+	'kimi-k3',
+	'kimi-k3.1-pro',
+	'MiniMax-M3.1-Flash',
+	'MiniMax-M4',
+	'qwen3.7-plus',
+	'qwen3.8-flash',
+	'qwen3.8-max',
+	'qwen4-max',
 ]);
 
 /** What a model reads when nobody says it. */
@@ -76,6 +100,7 @@ function toChatModels(rows, prices, { contextLimit, showAll }) {
 			maxInputTokens: context - maxOutputTokens,
 			maxOutputTokens,
 			efforts: effortsOf(row.id),
+			pictures: READS_PICTURES.has(row.id),
 			price,
 		};
 	});

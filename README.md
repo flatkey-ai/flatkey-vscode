@@ -1,8 +1,8 @@
-# Flatkey: DeepSeek, Kimi, GLM and Qwen for Chat
-
-Use DeepSeek, Kimi, GLM, Qwen, MiniMax, Gemini and Grok models in VS Code's own chat and agent mode, with one API key. You need no Copilot plan and no GitHub sign-in. You pay Flatkey for the tokens you use.
+# Flatkey: One API Key for AI Models in Chat
 
 [Flatkey](https://flatkey.ai) is an AI infrastructure platform with one API key for AI models and tools: images (Nano Banana 3, GPT Image 2.6), video (Seedance 2.5, Kling 4.0, Wan 3.0) and text (Gemini, DeepSeek, Qwen, Kimi, GLM). This extension uses the chat models. For images and videos, use the same account with the [Flatkey MCP server](https://github.com/flatkey-ai/flatkey-mcp).
+
+Use Gemini, DeepSeek, Kimi, GLM, Qwen, MiniMax and Grok models in VS Code's own chat and agent mode, with one API key. You need no Copilot plan and no GitHub sign-in. You pay Flatkey for the tokens you use.
 
 ![The model list in the chat of VS Code, with DeepSeek V4.1 Flash 1214 chosen](media/store/models.png)
 

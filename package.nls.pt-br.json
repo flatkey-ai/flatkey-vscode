@@ -1,5 +1,5 @@
 {
-  "extension.description": "Use modelos DeepSeek, Kimi, GLM, Qwen e MiniMax no chat e no modo agente do VS Code com uma única chave de API da Flatkey. Não precisa de plano do Copilot.",
+  "extension.description": "Modelos de chat para o chat e o modo agente do VS Code, da Flatkey, a plataforma de infraestrutura de IA: uma única chave de API para modelos de imagem (Nano Banana 3, GPT Image), vídeo (Seedance, Kling, Wan) e texto. Não precisa de plano do Copilot.",
   "provider.apiKey.title": "Chave de API",
   "provider.apiKey.description": "Sua chave de API da Flatkey. Ela começa com sk-. Você pode criar uma em flatkey.ai.",
   "command.pasteKey": "Colar chave de API",

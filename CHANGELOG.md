@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.1
+
+The store page says what Flatkey is: an AI infrastructure platform with image, video and text models. The add-on works as before.
+
 ## 0.2.0
 
 Screenshots: models that read pictures get the ones you attach and the ones that tools return.
